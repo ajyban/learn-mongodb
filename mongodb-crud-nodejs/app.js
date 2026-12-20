@@ -38,6 +38,13 @@ const main = async () => {
    let resultMany = await accountsCollection.insertMany(sampleAccounts)
    console.log(`Inserted ${resultMany.insertedCount} documents`)
    console.log(resultMany)
+
+   const findAccountByAccountId = await accountsCollection.findOne({account_id: "MDB829000001"});
+   console.log(`Account Name = ${findAccountByAccountId.account_holder}` )
+
+   const updateResult = await accountsCollection.updateOne({account_id: "MDB829000001"}, {$inc: {balance: 1000}})
+   console.log(`Result = ${updateResult}`)
+   
  } catch (err) {
    console.error(`Error inserting document: ${err}`)
  } finally {
